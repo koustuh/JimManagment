@@ -1,0 +1,43 @@
+<Window x:Class="JimManagement.AttendanceWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Attendance Management" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Attendance Management" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <DataGrid Grid.Row="1" x:Name="AttendanceDataGrid" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" IsReadOnly="True" SelectionMode="Single"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Jim Name" Binding="{Binding Jim.Name}" Width="150"/>
+                <DataGridTextColumn Header="Check In" Binding="{Binding CheckInTime, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150"/>
+                <DataGridTextColumn Header="Check Out" Binding="{Binding CheckOutTime, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150"/>
+                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="0">
+                <Button x:Name="CheckInButton" Content="Check In" Width="80" Height="30" Margin="0,0,10,0" Click="CheckInButton_Click"/>
+                <Button x:Name="CheckOutButton" Content="Check Out" Width="80" Height="30" Margin="0,0,10,0" Click="CheckOutButton_Click"/>
+                <Button x:Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,10,0" Click="DeleteButton_Click"/>
+                <Button x:Name="RefreshButton" Content="Refresh" Width="80" Height="30" Click="RefreshButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>

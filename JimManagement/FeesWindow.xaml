@@ -1,0 +1,45 @@
+<Window x:Class="JimManagement.FeesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Fees Management" Height="500" Width="800" WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Fees Management" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <DataGrid Grid.Row="1" x:Name="FeesDataGrid" AutoGenerateColumns="False" 
+                  CanUserAddRows="False" IsReadOnly="True" SelectionMode="Single"
+                  Margin="0,0,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Jim Name" Binding="{Binding Jim.Name}" Width="150"/>
+                <DataGridTextColumn Header="Amount" Binding="{Binding Amount, StringFormat={}{0:C}}" Width="100"/>
+                <DataGridTextColumn Header="Due Date" Binding="{Binding DueDate, StringFormat={}{0:yyyy-MM-dd}}" Width="100"/>
+                <DataGridTextColumn Header="Paid Date" Binding="{Binding PaidDate, StringFormat={}{0:yyyy-MM-dd}}" Width="100"/>
+                <DataGridCheckBoxColumn Header="Paid" Binding="{Binding IsPaid}" Width="60"/>
+                <DataGridTextColumn Header="Notes" Binding="{Binding Notes}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Orientation="Horizontal" Grid.Column="0">
+                <Button x:Name="AddButton" Content="Add Fee" Width="80" Height="30" Margin="0,0,10,0" Click="AddButton_Click"/>
+                <Button x:Name="EditButton" Content="Edit" Width="80" Height="30" Margin="0,0,10,0" Click="EditButton_Click"/>
+                <Button x:Name="DeleteButton" Content="Delete" Width="80" Height="30" Margin="0,0,10,0" Click="DeleteButton_Click"/>
+                <Button x:Name="RefreshButton" Content="Refresh" Width="80" Height="30" Click="RefreshButton_Click"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
